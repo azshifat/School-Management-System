@@ -1,0 +1,390 @@
+/* ================== Reset & Base ================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+
+}
+
+/* ================== Navbar ================== */
+nav {
+    background-color: #1a1a1a;
+    padding: 0px 0px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-radius: 5px;
+    text-align: center; /* center navbar items */
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: center; /* center links horizontally */
+    gap: 100px; /* space between links */
+    color: #888;
+    font-size: larger;
+}
+
+.navbar-container a {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px; 
+    text-decoration: none; 
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-style: normal;
+}
+
+.navbar-container a:hover {
+    background-color: #4CAF50;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ================== Page Header ================== */
+.page-header {
+    text-align: center; /* fully center the title and button */
+    margin: 40px 0 30px;
+}
+
+.page-header h1 {
+    font-size: 2.5em; /* larger header */
+    margin-bottom: 25px;
+    color: #1a1a1a;
+}
+
+/* Add Button */
+.page-header button {
+    padding: 14px 30px; /* bigger button */
+    font-size: 1.1em;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.page-header button:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+/* ================== Table Styling ================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+table caption {
+    font-size: 20px;
+    margin: 20px 0;
+    font-weight: bold;
+    text-align: center; /* center titles */
+    color: #1a1a1a;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 14px;
+    text-align: center; /* center content */
+}
+
+table th {
+    background-color: #f2f2f2;
+    font-weight: 600;
+}
+
+table tr:nth-child(even){
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #e8f5e9;
+}
+
+/* ================== Buttons in Table ================== */
+button.edit-btn, button.delete-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button.edit-btn {
+    background-color: #2196F3;
+    color: white;
+}
+
+button.edit-btn:hover {
+    background-color: #1976D2;
+    transform: scale(1.05);
+}
+
+button.delete-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+button.delete-btn:hover {
+    background-color: #d32f2f;
+    transform: scale(1.05);
+}
+
+/* ================== Success Message ================== */
+.success-message {
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* ================== Modals ================== */
+.modal-container {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    width: 450px;
+    max-width: 90%;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+.modal-content label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 500;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    transition: border 0.3s ease;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+.modal-content button {
+    margin-top: 12px;
+    padding: 12px 30px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.modal-content button:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+/* ================== Close Button ================== */
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #000;
+}
+
+/* ================== Animations ================== */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+
+footer{
+    text-align: center;
+}
+
+header{
+    text-align: center;
+    padding: 20px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+
+
+/* ================== Auth Forms ================== */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px 25px;
+    background-color: #ffffff; /* White background */
+    border-radius: 10px;
+    border: 5px solid #ddd; /* subtle border for visibility */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    color: #333; /* Dark text */
+    font-family: 'Arial', sans-serif;
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #4CAF50; /* Keep green heading */
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.auth-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.auth-container input[type="text"],
+.auth-container input[type="email"],
+.auth-container input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc; /* visible input border */
+    background-color: #f9f9f9; /* Light input background */
+    color: #333;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.auth-container input[type="text"]:focus,
+.auth-container input[type="email"]:focus,
+.auth-container input[type="password"]:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px #4CAF50;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-container button:hover {
+    background-color: #45a049;
+    transform: scale(1.02);
+}
+
+.auth-container p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #333;
+}
+
+.auth-container p a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-container p a:hover {
+    text-decoration: underline;
+}
+
+/* ================== Validation Error ================== */
+.error-message {
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    padding-right: 40px; /* space for eye icon */
+}
+
+.password-container i {
+    position: absolute;
+    right: 10px;
+    top: 35%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.password-container i:hover {
+    color: #4CAF50;
+}
+
+
